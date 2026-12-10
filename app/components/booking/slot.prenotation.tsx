@@ -131,8 +131,7 @@ export function SlotPrenotation({
                             )}
                         </div>
                         <GroupedTimeSlot
-                            opening={club.openingTime}
-                            closing={club.closingTime}
+                            openingHours={club.openingHours ?? []}
                             durationMinutes={club.slotDurationMinutes}
                             selectedDateStr={selectedDate}
                             isLoadingBookings={isLoadingBooking && Boolean(bookings === null)}

@@ -11,6 +11,7 @@ import {
   CardTitle,
 } from "~/components/ui/card";
 import type { ClubsResDto } from "~/client/model/response/ClubsResDto";
+import { formatDefaultOpeningHours } from "~/lib/opening-hours";
 
 interface CardClubPreviewProps {
   club: ClubsResDto;
@@ -30,7 +31,7 @@ export function CardClubPreview({ club }: CardClubPreviewProps) {
 
       <CardContent className="space-y-1 px-3">
         <CardDescription className="flex items-center gap-2 text-sm">
-          <CalendarClock className="h-4 w-4  inline" /> {club.openingTime} - {club.closingTime}
+          <CalendarClock className="h-4 w-4  inline" /> {formatDefaultOpeningHours(club.openingHours)}
           <Timer className="h-4 w-4  inline" /> {club.slotDurationMinutes}m
         </CardDescription>
         <CardDescription className="flex items-center gap-2 text-sm">

@@ -7,6 +7,9 @@ import { CalendarDay } from "./CalendarDay";
 import { CalendarBookingDialog } from "./CalendarBookingDialog";
 import { Card, CardHeader, CardTitle } from "../ui/card";
 
+const formatLocalDate = (date: Date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
 export function BookingsCalendar() {
   const today = new Date();
   const [month, setMonth] = useState(today.getMonth());
@@ -26,8 +29,8 @@ export function BookingsCalendar() {
         const monthStart = new Date(year, month, 1);
         const monthEnd = new Date(year, month + 1, 0);
 
-        const from = monthStart.toISOString().split("T")[0];
-        const to = monthEnd.toISOString().split("T")[0];
+        const from = formatLocalDate(monthStart);
+        const to = formatLocalDate(monthEnd);
 
         const query: SearchBookingQueryDto = { from, to };
         const response = await apiClient.getCalendarBookings(query);
@@ -62,9 +65,9 @@ export function BookingsCalendar() {
   };
 
   const getBookingsForDay = (day: number) => {
-    const dateStr = new Date(year, month, day).toISOString().split("T")[0];
+    const dateStr = formatLocalDate(new Date(year, month, day));
     return bookings.filter((booking) => {
-      const bookingDate = new Date(booking.startsAt).toISOString().split("T")[0];
+      const bookingDate = formatLocalDate(new Date(booking.startsAt));
       return bookingDate === dateStr;
     });
   };

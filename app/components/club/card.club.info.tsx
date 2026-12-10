@@ -3,6 +3,7 @@ import type { ClubResDto } from "../../client/model/response/ClubResDto";
 import { Card, CardContent } from "../ui/card";
 import { Skeleton } from "../ui/skeleton";
 import { PromotionBadges } from "../budge/promotion.badges";
+import { formatDefaultOpeningHours } from "../../lib/opening-hours";
 
 
 
@@ -52,12 +53,14 @@ export function CardClubInfo({club} :  {club :ClubResDto | null}) {
             <PromotionBadges promotions={club.promotions} />
         ) : <p className="inline-flex border border-primary/20 bg-primary/10 p-1 text-primary-foreground transition-colors hover:bg-primary/20"> <Ban className="h-4 w-4 text-primary-foreground inline-block mr-2 mt-0.5" />Promozioni non disponibili</p>}
         
+        <p className="font-bold text-lg">{club.name}</p>
+        
         <div className="flex justify-between items-center border-b border-border/50 pb-2">
           <span className="text-muted-foreground">
             <Clock className="h-4 w-4 inline mr-1 mb-0.5" /> Orario
           </span>
           <span className="font-semibold">
-            {club.openingTime} - {club.closingTime}
+            {formatDefaultOpeningHours(club.openingHours)}
           </span>
         </div>
 

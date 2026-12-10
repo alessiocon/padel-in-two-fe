@@ -125,6 +125,7 @@ export default function BookingPage() {
 					booking={booking}
 					onBookingUpdated={(updatedBooking) => setBooking([updatedBooking])}
 				/>
+				
 					
 				<CardUserPrenotationDetail
 					bookingState={[booking, setBooking]}

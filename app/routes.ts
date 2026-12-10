@@ -25,6 +25,7 @@ export default [
     // Rotte PROTETTE: richiedono autenticazione (auth === true)
     route("/", "routes/layout/protectedLayout.tsx", [
       route("/user", "routes/user.tsx"),
+      route("/user/player", "routes/player.tsx"),
       route("/booking/:id", "routes/booking.tsx"),
       route("/clubs/:id/manage", "routes/clubManage.tsx"),
       route("/clubs/:id/managerbookings", "routes/managerbookings.tsx"),

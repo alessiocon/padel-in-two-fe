@@ -33,6 +33,11 @@ import type { PublicJoinResultDto } from "./model/response/public.join.result.dt
 import type { JoinPublicBookingDto } from "./model/request/join.public.booking.req.dto";
 import type { ReviewPublicJoinRequestDto } from "./model/request/review.public.join.req.dto";
 import type { SearchBookingResponseDto as SearchDto } from "./model/common/serach.res.dto";
+import type { PlayerQuickResDto } from "./model/response/player.quick.res.dto";
+import type { PlayerDetailResDto } from "./model/response/player.detail.res.dto";
+import type { UpdateOpeningHoursResponseDto } from "./model/response/opening-hours-rules.update.res.dto";
+import type { UpdateOpeningHoursDto } from "./model/request/opening-hours.update.req.dto";
+import type { OpeningHoursRuleDto } from "./model/common/opening-hours.dto";
 
 export class apiClient {
   private static getApiBaseUrl(): string {
@@ -126,6 +131,44 @@ private static async request<T = void>(
   static async getClub(idClub: string): Promise<IApiResponse<ClubResDto>> {
     return this.request<ClubResDto>(`/clubs/${idClub}`, { method: "GET" });
   }
+
+
+
+  // ==========================================
+  // API Endpoints - Club Open Hours
+  // ==========================================
+
+  static async updateOpenHours(clubId: string, input: UpdateOpeningHoursDto): Promise<IApiResponse<UpdateOpeningHoursResponseDto>> {
+    return this.request<UpdateOpeningHoursResponseDto>(`/clubs/${clubId}/opening-hours`, 
+      { 
+        method: "PUT", 
+        body: JSON.stringify(input)
+      });
+  }
+
+  static async addOpenHours(clubId: string, input: OpeningHoursRuleDto): Promise<IApiResponse<UpdateOpeningHoursResponseDto>> {
+    return this.request<UpdateOpeningHoursResponseDto>(`/clubs/${clubId}/opening-hours`, 
+      { 
+        method: "POST", 
+        body: JSON.stringify(input)
+      });
+  }
+
+  static async deleteOpenHours(clubId: string, ruleId: string): Promise<IApiResponse<UpdateOpeningHoursResponseDto>> {
+    return this.request<UpdateOpeningHoursResponseDto>(`/clubs/${clubId}/opening-hours/${ruleId}`, 
+      { 
+        method: "DELETE"
+      });
+  }
+
+  static async deleteAllOpenHours(clubId: string): Promise<IApiResponse<UpdateOpeningHoursResponseDto>> {
+    return this.request<UpdateOpeningHoursResponseDto>(`/clubs/${clubId}/opening-hours`, 
+      { 
+        method: "DELETE"
+      });
+  }
+
+
 
   // ==========================================
   // API Endpoints - Booking
@@ -346,6 +389,23 @@ private static async request<T = void>(
       method: "GET",
     });
   }
+
+  // ==========================================
+  // API Endpoints - PLAYER
+  // ==========================================
+
+  static async getPlayerQuick() : Promise<IApiResponse<PlayerQuickResDto>>{
+    return this.request<PlayerQuickResDto>(`/players`, {
+      method: "GET",
+    });
+  }
+
+  static async getPlayerDetails() : Promise<IApiResponse<PlayerDetailResDto>>{
+    return this.request<PlayerDetailResDto>(`/players/details`, {
+      method: "GET",
+    });
+  }
+
 
   // ==========================================
   // API Endpoints - Auth

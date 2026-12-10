@@ -8,6 +8,7 @@ import type { PromotionAccountResDto } from "~/client/model/response/promotion.a
 import { PromotionPoints } from "~/components/promotion/promotion.points";
 import { BookingsCalendar } from "~/components/calendar";
 import { BookingStatus } from "~/client/model/common/Enum/booking.status.dto";
+import { PlayerQuick } from "~/components/players/player.quick";
 
 export function meta({ }: Route.MetaArgs) {
   return [
@@ -86,6 +87,8 @@ export default function UserProfile() {
           </div>
             
         </section>
+
+        {auth.auth && auth.playerId && <PlayerQuick key={`${auth.sub}:${auth.playerId}`} />}
 
         {/* SEZIONE PROMOZIONI */}
         {auth.playerId && <PromotionPoints accounts={promotions} isLoading={isLoadingPromotions} />}

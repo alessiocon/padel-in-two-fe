@@ -1,5 +1,6 @@
 import type { ClubStatusDto } from "../common/Enum/ClubStatusDto";
 import type { PromotionType } from "../common/Enum/promotion.type";
+import type { OpeningHoursRuleResponseDto } from "./opening-hours-rules.res.dto";
 
 export class ClubsResDto {
   id: string;
@@ -12,10 +13,6 @@ export class ClubsResDto {
 
   slotDurationMinutes: number;
 
-  openingTime: string;
-
-  closingTime: string;
-
   position: string;
 
   racketPrice: number;
@@ -27,4 +24,6 @@ export class ClubsResDto {
   averagePrice: number;
 
   promotions: PromotionType[];
+
+  openingHours!: OpeningHoursRuleResponseDto[];
 }
