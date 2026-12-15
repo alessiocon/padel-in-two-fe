@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import type { BookingMatchResDto } from "../../../client/model/response/booking.match.res.dto";
 import { Button } from "../../ui/button";
-import type { BookingSetScoreProps } from "../../../client/model/response/booking.match.score.res.dto";
+import type { MatchScoreProps } from "../../../client/model/response/match.score.dto";
 import { Input } from "../../ui/input";
 
 interface MatchFormProps {
     isRemovable: boolean,
     team1?: string,
     team2?: string,
-    setInputsState: [BookingSetScoreProps[] ,React.Dispatch<React.SetStateAction<BookingSetScoreProps[]>>]
+    setInputsState: [MatchScoreProps[] ,React.Dispatch<React.SetStateAction<MatchScoreProps[]>>]
 }
 
 export function MatchForm({
@@ -39,7 +39,6 @@ export function MatchForm({
     const handleSetTieBreakChange = (index: number, value: boolean) => {
         setSetsInput(prev => {
             const updated = [...prev];
-            updated[index].tieBreak = value;
             return updated;
         });
     };
@@ -88,16 +87,6 @@ export function MatchForm({
                         className="w-full rounded border border-border px-2 py-1 text-center text-xs bg-background mt-0.5"
                         />
                     </div>
-                </div>
-
-                <div className="flex items-center gap-2 pt-1">
-                    <input type="checkbox" id={`tiebreak-${index}`} checked={setObj.tieBreak}
-                        onChange={(e) => handleSetTieBreakChange(index, e.target.checked)}
-                        className="rounded border-border text-primary focus:ring-primary h-3.5 w-3.5"
-                    />
-                    <label htmlFor={`tiebreak-${index}`} className="text-[11px] text-muted-foreground cursor-pointer">
-                        Tie-break giocato in questo set
-                    </label>
                 </div>
             </form>
             ))}

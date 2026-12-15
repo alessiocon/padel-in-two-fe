@@ -1,12 +1,10 @@
-import type { MatchFormat } from "../common/Enum/match.format.dto";
 import type { MatchPropose } from "../common/Enum/match.propose";
-import type { BookingSetScoreProps } from "./booking.match.score.res.dto";
+import type { MatchScoreProps } from "./match.score.dto";
 
 export class BookingMatchResDto {
     id: string;       
     bookingId: string;   
-    winnerTeamNumber: number;
-    format: MatchFormat;
+    winnerTeamNumber: number | null;
 
     proposeByTeamId?: string;
     proposeTeamName?: string;
@@ -18,5 +16,5 @@ export class BookingMatchResDto {
 
     proposeNumber: number;
     status: MatchPropose;
-    sets: BookingSetScoreProps[];
+    sets: MatchScoreProps[];
 }

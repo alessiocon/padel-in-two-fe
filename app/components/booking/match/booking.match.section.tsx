@@ -2,12 +2,11 @@ import { useState, useEffect, useContext } from "react";
 import { Trophy, CheckCircle2, XCircle, Trash2,  Users, Send } from "lucide-react";
 import { AuthContext } from "../../../store/context";
 import type { BookingMatchResDto } from "../../../client/model/response/booking.match.res.dto";
-import { MatchFormat } from "../../../client/model/common/Enum/match.format.dto";
 import { apiClient } from "../../../client/apiClient";
 import { Card, CardContent, CardHeader, CardTitle } from "../../ui/card";
 import { MatchPropose } from "../../../client/model/common/Enum/match.propose";
 import { Button } from "../../ui/button";
-import type { BookingSetScoreProps } from "../../../client/model/response/booking.match.score.res.dto";
+import type { MatchScoreProps } from "../../../client/model/response/match.score.dto";
 import { MatchForm } from "./match.form";
 import { BookingStatus } from "../../../client/model/common/Enum/booking.status.dto";
 import { MatchProposeBadge } from "../../budge/match.propose.badge";
@@ -35,9 +34,8 @@ export function BookingMatchSection({
   const [loading, setLoading] = useState<boolean>(true);
 
   // Form states per la creazione della proposta
-  const [selectedFormat, setSelectedFormat] = useState<MatchFormat>(MatchFormat.SINGLE_SET);
-  const [setsInput, setSetsInput] = useState<BookingSetScoreProps[]>([
-    { setNumber: 1, team1Games: 0, team2Games: 0, tieBreak: false },
+  const [setsInput, setSetsInput] = useState<MatchScoreProps[]>([
+    { setNumber: 1, team1Games: 0, team2Games: 0 },
   ]);
 
   const fetchMatch = async () => {
@@ -64,20 +62,6 @@ export function BookingMatchSection({
     
   }, [bookingId, allPlayer]);
 
-  // Gestione dinamica dei set in base al formato scelto
-  const handleFormatChange = (format: MatchFormat) => {
-    setSelectedFormat(format);
-    if (format === MatchFormat.SINGLE_SET) {
-      setSetsInput([{ setNumber: 1, team1Games: 0, team2Games: 0, tieBreak: false }]);
-    } else {
-      setSetsInput([
-        { setNumber: 1, team1Games: 0, team2Games: 0, tieBreak: false },
-        { setNumber: 2, team1Games: 0, team2Games: 0, tieBreak: false },
-        { setNumber: 3, team1Games: 0, team2Games: 0, tieBreak: false },
-      ]);
-    }
-  };
-
   const handleAddMatchPropose = async () => {
     if (!allPlayer &&  bookingStatus !== BookingStatus.IN_PROGRESS) return;
     
@@ -86,7 +70,6 @@ export function BookingMatchSection({
       let errorMessage = null;
 
       const payload = {
-        format: selectedFormat,
         isStaff: isStaff,
         matches: setsInput.map((s) => {
           const game1 = Number(s.team1Games);
@@ -102,7 +85,6 @@ export function BookingMatchSection({
             setNumber: s.setNumber,
             team1Games: Number(game1),
             team2Games: Number(game2),
-            tieBreak: s.tieBreak,
           }
         }),
       };
@@ -231,14 +213,6 @@ export function BookingMatchSection({
               {/* Formato Match */}
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-medium text-muted-foreground">Formato Partita</label>
-                <select
-                  className="p-2 rounded-md border bg-background text-foreground text-sm"
-                  value={selectedFormat}
-                  onChange={(e) => handleFormatChange(e.target.value as MatchFormat)}
-                >
-                  <option value={MatchFormat.SINGLE_SET}>Un set</option>
-                  <option value={MatchFormat.BEST_OF_3}>Tre set</option>
-                </select>
               </div>
 
               {/* Set Dinamici */}
@@ -296,7 +270,7 @@ export function BookingMatchSection({
                 <span className="text-lg font-bold">
                   {set.team1Games} - {set.team2Games}
                 </span>
-                {set.tieBreak && <span className="text-[10px] text-primary block">Tie-break</span>}
+                {Math.abs(set.team1Games - set.team2Games) === 1 && <span className="text-[10px] text-primary block">Tie-break</span>}
               </div>
             ))}
           </div>

@@ -1,6 +1,6 @@
 import type { MatchFormat } from "../common/Enum/match.format.dto";
 import type { MatchStatus } from "../common/Enum/matchStatus.dto";
-import type { MatchScoreResDto } from "./match.score.res.dto";
+import type { MatchScoreProps } from "./match.score.dto";
 
 export class TournamentMatchResDto{
     id: string;
@@ -17,5 +17,5 @@ export class TournamentMatchResDto{
     matchOrder: number;
     status: MatchStatus;
     scheduledAt: Date | null;
-    sets?: MatchScoreResDto[] | null;
+    sets?: MatchScoreProps[] | null;
 }

@@ -38,6 +38,7 @@ import type { PlayerDetailResDto } from "./model/response/player.detail.res.dto"
 import type { UpdateOpeningHoursResponseDto } from "./model/response/opening-hours-rules.update.res.dto";
 import type { UpdateOpeningHoursDto } from "./model/request/opening-hours.update.req.dto";
 import type { OpeningHoursRuleDto } from "./model/common/opening-hours.dto";
+import type { MatchScoreResDto } from "./model/response/match.score.res.dto";
 
 export class apiClient {
   private static getApiBaseUrl(): string {
@@ -342,7 +343,7 @@ private static async request<T = void>(
     });
   }
 
-  static async addMatchPropose(bookingId: string, input: BookingResultProposeDto ): Promise<IApiResponse<BookingMatchResDto>> {
+  static async addMatchPropose(bookingId: string, input: MatchScoreResDto ): Promise<IApiResponse<BookingMatchResDto>> {
     return this.request<BookingMatchResDto>(`/bookings/${bookingId}/match/propose`, {
       method: "POST",
       body: JSON.stringify(input),
