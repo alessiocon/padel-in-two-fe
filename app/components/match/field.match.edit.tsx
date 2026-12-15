@@ -9,9 +9,7 @@ interface MatchSelectFieldProps {
   label: string;
   value: string | number;
   onChange: (value: string) => void;
-  options: MatchSelectOption[];
   isDisabled?: boolean;
-  placeholder?: string;
   isModified?: boolean;
   modifiedClassName?: string;
   cssExtra?: string;
@@ -21,8 +19,6 @@ export const FieldMatchEdit: React.FC<MatchSelectFieldProps> = ({
   label,
   value,
   onChange,
-  options,
-  placeholder,
   isDisabled=false,
   isModified = false,
   modifiedClassName = "",
@@ -39,12 +35,6 @@ export const FieldMatchEdit: React.FC<MatchSelectFieldProps> = ({
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-md border border-border/50 bg-background px-3 py-2 text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
       >
-        {placeholder && <option value="none">{placeholder}</option>}
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
       </select>
     </form>
   );

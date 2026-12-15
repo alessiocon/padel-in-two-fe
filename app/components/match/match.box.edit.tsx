@@ -276,7 +276,5 @@ export const MatchBoxEdit: React.FC<MatchBoxEditProps> = ({ match, matchRef, set
         setMatches={setMatches}
       />
     </div>
-
-
   );
 };
